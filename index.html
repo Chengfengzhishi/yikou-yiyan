@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f2e8d5">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="一口一眼一嚼：把一杯水慢慢喝完，去看一张大部分是亮、只有一小块是暗的画，再拆一块巧克力，一口一口吃掉。">
+  <title>一口一眼一嚼 · 妹妹的三个小想法</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='21' fill='%23f2e8d5'/%3E%3Cpath d='M22 7.5C28.5 13 33 17.6 33 23.2A11 11 0 0 1 11 23.2C11 17.6 15.5 13 22 7.5Z' fill='%23e0552d'/%3E%3Ccircle cx='33.2' cy='12.2' r='3.4' fill='%231f1b16'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-gaze.css">
+  <link rel="stylesheet" href="styles-choc.css">
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" id="brand-link" aria-label="一口一眼一嚼，回到首页">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="20.5" fill="none" stroke="rgba(31,27,22,.28)" stroke-width="1.5"/>
+        <path d="M22 7.5 C28.5 13 33 17.6 33 23.2 A11 11 0 0 1 11 23.2 C11 17.6 15.5 13 22 7.5 Z" fill="#e0552d"/>
+        <path d="M17 22.6 C17 25.4 19.2 27.6 22 27.6" fill="none" stroke="#fbf2e0" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="33.2" cy="12.2" r="3.4" fill="#1f1b16"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-cn">一口一眼一嚼</span>
+        <span class="brand-sub">妹妹的三个小想法</span>
+      </span>
+    </a>
+
+    <nav class="chapter-tabs" id="chapter-tabs" role="tablist" aria-label="章节">
+      <span class="tab-slider" id="tab-slider" aria-hidden="true"></span>
+      <button class="tab is-active" id="tab-sip" type="button" role="tab" aria-selected="true" aria-controls="room-sip" data-room="sip">
+        <span class="tab-no">01</span><span class="tab-name">一口</span><span class="tab-mark" aria-hidden="true"></span>
+      </button>
+      <button class="tab" id="tab-gaze" type="button" role="tab" aria-selected="false" aria-controls="room-gaze" data-room="gaze" tabindex="-1">
+        <span class="tab-no">02</span><span class="tab-name">一眼</span><span class="tab-mark" aria-hidden="true"></span>
+      </button>
+      <button class="tab" id="tab-choc" type="button" role="tab" aria-selected="false" aria-controls="room-choc" data-room="choc" tabindex="-1">
+        <span class="tab-no">03</span><span class="tab-name">一嚼</span><span class="tab-mark" aria-hidden="true"></span>
+      </button>
+    </nav>
+
+    <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="声音开关">
+      <span class="sound-bars" aria-hidden="true"><i style="--h:6px;--d:0s"></i><i style="--h:12px;--d:-.3s"></i><i style="--h:8px;--d:-.6s"></i><i style="--h:4px;--d:-.15s"></i></span>
+      <span class="sound-label">声音</span>
+      <span class="sound-state" id="sound-state">开</span>
+    </button>
+  </header>
+
+  <main class="stage" id="main">
+    <!-- ======================= 01 一口 ======================= -->
+    <section class="room room-sip is-active" id="room-sip" role="tabpanel" aria-labelledby="tab-sip" data-drink="warm">
+      <div class="sip-grid">
+        <header class="sip-head">
+          <p class="eyebrow"><span class="eyebrow-no">01</span><span class="eyebrow-line" aria-hidden="true"></span><span>解压小游戏</span></p>
+          <div class="sip-title-row">
+            <h1 class="display-title">一口<span class="title-period" aria-hidden="true"></span></h1>
+            <span class="title-latin" aria-hidden="true">a sip<br>of water</span>
+            <span class="seal" aria-hidden="true"><span>慢</span><span>慢</span><span>喝</span></span>
+          </div>
+          <p class="lead">把一杯水，一口一口喝完。</p>
+          <p class="body-copy">不用赢，也不用赶。点一下杯子，听一声咕嘟，看水位慢慢降下去。烦心事不用一次解决，先喝完这一杯。</p>
+        </header>
+
+        <div class="sip-stage-wrap">
+          <div class="sip-stage" id="sip-stage" data-drink="warm">
+            <div class="stage-backdrop" aria-hidden="true">
+              <span class="stage-sun"></span>
+              <span class="stage-beam"></span>
+              <svg class="stage-deco deco-left" viewBox="0 0 170 280">
+                <ellipse cx="88" cy="264" rx="58" ry="10" fill="rgba(114,72,34,.18)"/>
+                <g fill="none" stroke="#7d9068" stroke-width="3.2" stroke-linecap="round">
+                  <path d="M86 216 C80 160 62 104 40 58"/>
+                  <path d="M90 216 C94 150 106 88 128 40"/>
+                  <path d="M88 216 C88 172 90 128 92 88"/>
+                </g>
+                <g fill="#8ea27c" stroke="#6c805d" stroke-width="1.4">
+                  <ellipse cx="42" cy="62" rx="15" ry="10" transform="rotate(-34 42 62)"/>
+                  <ellipse cx="54" cy="96" rx="17" ry="11" transform="rotate(32 54 96)" fill="#9cad88"/>
+                  <ellipse cx="66" cy="132" rx="17" ry="11" transform="rotate(-28 66 132)"/>
+                  <ellipse cx="76" cy="168" rx="18" ry="12" transform="rotate(30 76 168)" fill="#7f946e"/>
+                  <ellipse cx="128" cy="42" rx="15" ry="10" transform="rotate(34 128 42)" fill="#7f946e"/>
+                  <ellipse cx="116" cy="78" rx="17" ry="11" transform="rotate(-30 116 78)"/>
+                  <ellipse cx="104" cy="116" rx="17" ry="11" transform="rotate(30 104 116)" fill="#9cad88"/>
+                  <ellipse cx="96" cy="154" rx="17" ry="11" transform="rotate(-28 96 154)"/>
+                  <ellipse cx="92" cy="88" rx="14" ry="9" transform="rotate(18 92 88)" fill="#a6b592"/>
+                  <ellipse cx="88" cy="126" rx="15" ry="10" transform="rotate(-20 88 126)" fill="#9cad88"/>
+                </g>
+                <path d="M58 214 C58 202 70 196 88 196 C106 196 118 202 118 214 L128 246 C130 258 116 268 88 268 C60 268 46 258 48 246 Z" fill="#f6ead6" stroke="#cdb48c" stroke-width="2.4"/>
+                <path d="M52 228 C72 236 104 236 124 228" fill="none" stroke="#d8b98a" stroke-width="2"/>
+                <path d="M66 210 C66 222 64 238 60 250" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <svg class="stage-deco deco-right" viewBox="0 0 200 200">
+                <ellipse cx="98" cy="178" rx="82" ry="12" fill="rgba(114,72,34,.16)"/>
+                <path d="M36 132 L144 116 L184 166 L72 184 Z" fill="#fbf0dd" stroke="#d8bf9a" stroke-width="2.4"/>
+                <path d="M72 184 L144 116 L150 130 L82 186 Z" fill="rgba(150,104,54,.14)"/>
+                <g transform="translate(74 112) rotate(-16)">
+                  <ellipse cx="26" cy="16" rx="35" ry="11" fill="rgba(110,70,30,.16)"/>
+                  <ellipse cx="26" cy="2" rx="34" ry="27" fill="#f0c63e" stroke="#cfa222" stroke-width="2.4"/>
+                  <circle cx="26" cy="2" r="24" fill="#fff7de"/>
+                  <g fill="#ffe37a" stroke="#e4b53c" stroke-width="1.4" stroke-linejoin="round">
+                    <path d="M26 2 L26 -18 A20 20 0 0 1 43.3 -8 Z"/>
+                    <path d="M26 2 L43.3 -8 A20 20 0 0 1 43.3 12 Z"/>
+                    <path d="M26 2 L43.3 12 A20 20 0 0 1 26 22 Z"/>
+                    <path d="M26 2 L26 22 A20 20 0 0 1 8.7 12 Z"/>
+                    <path d="M26 2 L8.7 12 A20 20 0 0 1 8.7 -8 Z"/>
+                    <path d="M26 2 L8.7 -8 A20 20 0 0 1 26 -18 Z"/>
+                  </g>
+                  <path d="M26 2 L26 -20 M26 2 L44 -9 M26 2 L44 13 M26 2 L26 24 M26 2 L8 13 M26 2 L8 -9" stroke="#fff7de" stroke-width="2" fill="none"/>
+                  <circle cx="26" cy="2" r="3" fill="#fff7de"/>
+                </g>
+                <g transform="translate(134 98) rotate(8)">
+                  <ellipse cx="0" cy="2" rx="30" ry="34" fill="#f4cd4c" stroke="#cfa222" stroke-width="2.4"/>
+                  <path d="M-6 -33 C-6 -41 6 -41 6 -33" fill="#7e9465" stroke="#61774f" stroke-width="2"/>
+                  <circle cx="-9" cy="-10" r="1.6" fill="#d8aa2b"/><circle cx="8" cy="4" r="1.6" fill="#d8aa2b"/><circle cx="-4" cy="16" r="1.4" fill="#d8aa2b"/>
+                </g>
+                <g fill="#7f996e" stroke="#617a52" stroke-width="1.4">
+                  <ellipse cx="112" cy="164" rx="15" ry="8" transform="rotate(-24 112 164)"/>
+                  <ellipse cx="128" cy="174" rx="13" ry="7" transform="rotate(14 128 174)" fill="#93aa7e"/>
+                </g>
+              </svg>
+              <span class="stage-table"></span>
+            </div>
+
+            <div class="stage-meta">
+              <span class="stage-chip"><span class="chip-dot" aria-hidden="true"></span><span id="stage-chip-text">温白开 · 6 口</span></span>
+              <div class="stage-counter" aria-hidden="true">
+                <span class="counter-now" id="counter-now">0</span><span class="counter-total" id="counter-total">/ 6 口</span>
+              </div>
+            </div>
+
+            <div class="glass-wrap" id="glass-wrap" role="button" tabindex="0" aria-label="点一下，喝一口水"></div>
+
+            <div class="stage-caption">
+              <span class="caption-mark" aria-hidden="true">“</span>
+              <span class="caption-text" id="caption-text" aria-live="polite">今天这杯，只属于你。</span>
+            </div>
+
+            <div class="empty-stamp" id="empty-stamp" aria-hidden="true"><span>空杯</span><small>喝完了</small></div>
+
+            <div class="stage-foot" aria-hidden="true"><span>慢慢喝</span><span class="foot-dot"></span><span>不着急</span></div>
+          </div>
+        </div>
+
+        <div class="sip-interact">
+          <div class="sip-panel" id="sip-panel">
+            <div class="sip-normal" id="sip-normal">
+              <button class="btn btn-primary btn-sip" id="sip-btn" type="button">
+                <span class="btn-sip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="17" height="17"><path d="M5 19 L15 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7.5 21 C7.5 17 10 15 13.5 15 C17 15 19.5 17 19.5 21 Z" fill="currentColor" opacity=".9"/><circle cx="17" cy="4.5" r="1.6" fill="currentColor"/></svg>
+                </span>
+                <span class="btn-label">喝一口</span>
+                <span class="btn-key" aria-hidden="true">空格</span>
+              </button>
+              <div class="sip-progress">
+                <div class="progress-dots" id="sip-dots" aria-hidden="true"></div>
+                <p class="progress-text" id="sip-progress-text" aria-live="polite">还没喝 · 这一杯共 6 口</p>
+              </div>
+            </div>
+
+            <div class="sip-finish" id="sip-finish" hidden>
+              <div class="finish-copy">
+                <p class="finish-hand" id="finish-hand">空杯啦。</p>
+                <p class="finish-text" id="finish-text">喝完了。杯子空了，心里也轻了一点。</p>
+              </div>
+              <div class="finish-actions">
+                <button class="btn btn-primary btn-compact" id="goto-gaze" type="button"><span>去看那张画</span><span class="btn-arrow" aria-hidden="true">→</span></button>
+                <button class="btn btn-ghost" id="refill-btn" type="button">再倒一杯</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="drink-picker">
+            <div class="picker-head">
+              <span class="picker-title">今天喝什么</span>
+              <span class="picker-note" id="picker-note">换一杯会重新倒满</span>
+            </div>
+            <div class="drink-options" role="radiogroup" aria-label="选择饮品">
+              <button class="drink-opt is-active" type="button" role="radio" aria-checked="true" data-drink="warm">
+                <span class="opt-ico ico-warm" aria-hidden="true"></span><span class="opt-name">温白开</span><span class="opt-meta">6 口</span>
+              </button>
+              <button class="drink-opt" type="button" role="radio" aria-checked="false" data-drink="sparkling">
+                <span class="opt-ico ico-sparkling" aria-hidden="true"></span><span class="opt-name">冰气泡</span><span class="opt-meta">8 口</span>
+              </button>
+              <button class="drink-opt" type="button" role="radio" aria-checked="false" data-drink="lemon">
+                <span class="opt-ico ico-lemon" aria-hidden="true"></span><span class="opt-name">柠檬蜂蜜</span><span class="opt-meta">7 口</span>
+              </button>
+            </div>
+            <p class="drink-desc" id="drink-desc">温白开 · 暖暖的，不烫嘴，像被人轻轻拍了拍背。</p>
+          </div>
+
+          <p class="headphone-note"><span class="hp-dot" aria-hidden="true"></span>建议戴耳机，每一口都有声音 <span class="hp-sep" aria-hidden="true">·</span> 点杯子或按空格也算</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 02 一眼 ======================= -->
+    <section class="room room-gaze" id="room-gaze" role="tabpanel" aria-labelledby="tab-gaze" hidden>
+      <div class="gaze-wrap" id="gaze-wrap">
+        <div class="art-frame" id="art-frame" data-stage="0" data-active="false" tabindex="-1" aria-label="互动插画《借光的东西》。开始后，把鼠标停在明亮的区域，或者按住空格键。">
+          <div class="art-canvas" id="art-canvas"></div>
+          <div class="dread-overlay" aria-hidden="true"></div>
+
+          <div class="art-top">
+            <span class="art-tag"><span class="tag-dot" aria-hidden="true"></span>《借光的东西》<i>·</i> 午后三点</span>
+            <button class="chip-btn" id="open-original" type="button" aria-label="查看原画">
+              <svg viewBox="0 0 18 18" width="14" height="14" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6.4" cy="7.2" r="1.4" fill="currentColor"/><path d="M3.5 13 L7.6 9.2 L10.4 11.6 L12.6 9.6 L14.8 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>原画</span>
+            </button>
+          </div>
+
+          <div class="art-intro" id="art-intro">
+            <p class="intro-lead">一张画，大部分是亮的，只有右下角是暗的。</p>
+            <p class="intro-sub">人总会下意识看向光。所以，把目光留在亮处——别去管那扇门。</p>
+            <div class="intro-actions">
+              <button class="btn btn-primary btn-compact" id="gaze-start" type="button"><span>开始看</span><span class="btn-arrow" aria-hidden="true">→</span></button>
+              <span class="intro-meta">含轻微惊吓 · 约 12 秒</span>
+            </div>
+          </div>
+
+          <div class="art-live" id="art-live" hidden>
+            <p class="live-caption" id="gaze-caption">把目光留在亮处。别去管右下角那扇门。</p>
+            <p class="live-hint" id="gaze-hint">鼠标停在亮处 · 也可以按住空格</p>
+          </div>
+
+          <div class="ending-card" id="ending-card" tabindex="-1" hidden>
+            <p class="ending-eyebrow">你把目光借给了光</p>
+            <h3 class="ending-title">它只是想借一点光。</h3>
+            <p class="ending-body">《借光的东西》不伤人。它只是很喜欢你认真看着亮处的样子。<br><span id="ending-stat">你在光里停了 9.0 秒，它在暗处走了 870 步。</span></p>
+            <div class="ending-actions">
+              <button class="btn btn-primary btn-compact" id="ending-sip" type="button"><span>喝口水压压惊</span><span class="btn-arrow" aria-hidden="true">→</span></button>
+              <button class="btn btn-ghost-dark" id="ending-again" type="button">再看一眼</button>
+              <button class="ending-link" id="ending-save" type="button">保存原画 PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gaze-bar" id="gaze-bar">
+          <div class="gaze-info">
+            <p class="eyebrow eyebrow-dark"><span class="eyebrow-no">02</span><span class="eyebrow-line" aria-hidden="true"></span><span>互动恐怖画</span></p>
+            <div class="gaze-title-row">
+              <h2 class="gaze-title">一眼</h2>
+              <span class="title-latin title-latin-dark" aria-hidden="true">the bright room</span>
+              <p class="gaze-desc">房间很亮，只有右下角一小块黑。你盯着光的时候，暗处的东西正在靠近。</p>
+            </div>
+          </div>
+          <div class="gaze-controls">
+            <div class="meter-block">
+              <div class="meter-head"><span>目光专注</span><span class="meter-val" id="gaze-pct">0%</span></div>
+              <div class="meter-track" id="gaze-meter-track" role="progressbar" aria-label="目光专注" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="meter-fill" id="gaze-meter"></span></div>
+            </div>
+            <div class="gaze-toggles">
+              <label class="switch" for="gentle-toggle">
+                <input type="checkbox" id="gentle-toggle"><span class="switch-ui" aria-hidden="true"><span class="switch-knob"></span></span>
+                <span class="switch-label">轻一点<small>弱化惊吓与声音</small></span>
+              </label>
+              <button class="btn btn-outline btn-sm" id="gaze-reset" type="button" hidden>重来</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="gaze-footnote">原创矢量插画（AI 生成）<span aria-hidden="true">·</span>可保存原画<span aria-hidden="true">·</span>建议戴耳机</p>
+      </div>
+    </section>
+
+    <!-- ======================= 03 一嚼 ======================= -->
+    <section class="room room-choc" id="room-choc" role="tabpanel" aria-labelledby="tab-choc" data-flavor="classic" hidden>
+      <div class="sip-grid choc-grid">
+        <header class="sip-head choc-head">
+          <p class="eyebrow"><span class="eyebrow-no">03</span><span class="eyebrow-line" aria-hidden="true"></span><span>解压小游戏</span></p>
+          <div class="sip-title-row">
+            <h2 class="display-title">一嚼<span class="title-period" aria-hidden="true"></span></h2>
+            <span class="title-latin" aria-hidden="true">a bite<br>of chocolate</span>
+            <span class="seal" aria-hidden="true"><span>慢</span><span>慢</span><span>嚼</span></span>
+          </div>
+          <p class="lead">把一块巧克力，一口一口吃掉。</p>
+          <p class="body-copy">先拆开漂亮的包装，再点一块放进嘴里。普通、草莓味儿，或者迪拜——每一口都有不一样的声音。不用想太多，嚼一嚼，甜味自己会漫上来。</p>
+        </header>
+
+        <div class="sip-stage-wrap choc-stage-wrap">
+          <div class="sip-stage choc-stage" id="choc-stage" data-flavor="classic" data-phase="wrapped">
+            <div class="choc-scene" id="choc-scene" aria-hidden="true"></div>
+            <div class="choc-bar-wrap" id="choc-bar-wrap" role="button" tabindex="0" aria-label="拆开巧克力包装"></div>
+            <div class="choc-fx" id="choc-fx" aria-hidden="true"></div>
+
+            <div class="stage-meta">
+              <span class="stage-chip"><span class="chip-dot" aria-hidden="true"></span><span id="choc-chip-text">经典牛奶 · 6 块</span></span>
+              <div class="stage-counter" aria-hidden="true">
+                <span class="counter-now" id="choc-counter-now">0</span><span class="counter-total" id="choc-counter-total">/ 6 块</span>
+              </div>
+            </div>
+
+            <div class="choc-tap-hint" id="choc-tap-hint" aria-hidden="true">点一块，咬一口</div>
+
+            <div class="stage-caption">
+              <span class="caption-mark" aria-hidden="true">“</span>
+              <span class="caption-text" id="choc-caption-text" aria-live="polite">先拆开包装，听听那一声脆响。</span>
+            </div>
+
+            <div class="empty-stamp choc-stamp" id="choc-stamp" aria-hidden="true"><span>吃光</span><small>一点没剩</small></div>
+
+            <div class="stage-foot" aria-hidden="true"><span>慢慢嚼</span><span class="foot-dot"></span><span>甜味会漫上来</span></div>
+          </div>
+        </div>
+
+        <div class="sip-interact choc-interact">
+          <div class="sip-panel choc-panel" id="choc-panel">
+            <div class="sip-normal" id="choc-normal">
+              <button class="btn btn-primary btn-sip" id="choc-primary" type="button">
+                <span class="btn-sip-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="17" height="17"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 12 H20 M12 4 V20" stroke="currentColor" stroke-width="1.6" opacity=".65"/><path d="M15 9 L18 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <span class="btn-label" id="choc-primary-label">拆开包装</span>
+                <span class="btn-key" aria-hidden="true">空格</span>
+              </button>
+              <div class="sip-progress">
+                <div class="progress-dots" id="choc-dots" aria-hidden="true"></div>
+                <p class="progress-text" id="choc-progress-text" aria-live="polite">还没拆 · 这一块共 6 块</p>
+              </div>
+            </div>
+
+            <div class="sip-finish choc-finish" id="choc-finish" hidden>
+              <div class="finish-copy">
+                <p class="finish-hand" id="choc-finish-hand">吃光啦。</p>
+                <p class="finish-text" id="choc-finish-text">普普通通的一块巧克力，也能让人开心好一会儿。</p>
+              </div>
+              <div class="finish-actions">
+                <button class="btn btn-primary btn-compact" id="choc-goto-sip" type="button"><span>去喝口水</span><span class="btn-arrow" aria-hidden="true">→</span></button>
+                <button class="btn btn-ghost" id="choc-refill" type="button">再吃一块</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="drink-picker choc-picker">
+            <div class="picker-head">
+              <span class="picker-title">今天吃哪种</span>
+              <span class="picker-note">换一种会重新包装</span>
+            </div>
+            <div class="drink-options choc-options" role="radiogroup" aria-label="选择巧克力">
+              <button class="drink-opt choc-opt is-active" type="button" role="radio" aria-checked="true" data-flavor="classic">
+                <span class="opt-ico choc-ico ico-classic" aria-hidden="true"></span><span class="opt-name">普通巧克力</span><span class="opt-meta">6 块</span>
+              </button>
+              <button class="drink-opt choc-opt" type="button" role="radio" aria-checked="false" data-flavor="strawberry">
+                <span class="opt-ico choc-ico ico-strawberry" aria-hidden="true"></span><span class="opt-name">草莓味儿</span><span class="opt-meta">6 块</span>
+              </button>
+              <button class="drink-opt choc-opt" type="button" role="radio" aria-checked="false" data-flavor="dubai">
+                <span class="opt-ico choc-ico ico-dubai" aria-hidden="true"></span><span class="opt-name">迪拜巧克力</span><span class="opt-meta">4 块</span>
+              </button>
+            </div>
+            <p class="drink-desc" id="choc-desc">普通巧克力 · 牛奶巧克力，顺滑、奶香足，最经典的那一块。</p>
+          </div>
+
+          <p class="headphone-note"><span class="hp-dot" aria-hidden="true"></span>建议戴耳机，每一口都有声音 <span class="hp-sep" aria-hidden="true">·</span> 点巧克力或按空格也算</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="gaze-ring" id="gaze-ring" aria-hidden="true">
+    <svg viewBox="0 0 64 64">
+      <circle class="ring-halo" cx="32" cy="32" r="28"/>
+      <circle class="ring-track" cx="32" cy="32" r="24"/>
+      <circle class="ring-fill" id="ring-fill" cx="32" cy="32" r="24"/>
+      <circle class="ring-core" cx="32" cy="32" r="3.6"/>
+    </svg>
+  </div>
+
+  <div class="reveal" id="reveal" aria-hidden="true">
+    <div class="reveal-art" id="reveal-art"></div>
+    <p class="reveal-text">……看够了吗？</p>
+  </div>
+
+  <div class="modal" id="art-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+      <div class="modal-art">
+        <img src="assets/the-bright-room.png" alt="原创插画《借光的东西》：午后明亮的客厅，右下角虚掩的暗门里，有一个苍白的东西和一只伸出来的手。" width="1600" height="1000">
+      </div>
+      <div class="modal-info">
+        <div>
+          <p class="modal-eyebrow">原创插画 · 1600 × 1000</p>
+          <h3 id="modal-title">《借光的东西》</h3>
+          <p class="modal-caption">房间是亮的，只有右下角那一小块是暗的。<br>把屏幕调亮一点，看看那扇门后面——它一直都在。</p>
+        </div>
+        <a class="btn btn-primary btn-compact" href="assets/the-bright-room.png" download="借光的东西.png"><span>保存原画</span><span class="btn-arrow" aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/art-kit.js"></script>
+  <script src="js/art-glass.js"></script>
+  <script src="js/art-room.js"></script>
+  <script src="js/art-finale.js"></script>
+  <script src="js/art-choc.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/sip.js"></script>
+  <script src="js/gaze.js"></script>
+  <script src="js/choc.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
